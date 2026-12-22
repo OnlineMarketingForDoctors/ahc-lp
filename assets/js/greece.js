@@ -40,7 +40,7 @@
   /* ---------- Hero: flight time from the visitor's city ---------- */
   // Typical direct flight times to Athens, rounded. Shown as "about".
   const flights = {
-    london: ['LHR', '3 h 40 min'], manchester: ['MAN', '3 h 55 min'], dublin: ['DUB', '4 h'],
+    london: ['LHR', '3 h 40 min'], manchester: ['MAN', '3 h 55 min'], edinburgh: ['EDI', '4 h 10 min'], dublin: ['DUB', '4 h'],
     paris: ['CDG', '3 h 15 min'], amsterdam: ['AMS', '3 h 20 min'], frankfurt: ['FRA', '2 h 50 min'],
     zurich: ['ZRH', '2 h 30 min'], stockholm: ['ARN', '3 h 35 min'], dubai: ['DXB', '4 h 40 min'],
     newyork: ['JFK', '9 h 50 min'], toronto: ['YYZ', '10 h'],
