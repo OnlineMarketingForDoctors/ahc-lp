@@ -769,3 +769,13 @@ body.lb-open { overflow: hidden; }
   .tech-grid { grid-template-columns: 1fr; }
   .tech-repair { grid-template-columns: 1fr; }
 }
+
+/* Scandinavia page: responsible doctor and clinic details beside the form */
+.responsible { margin-top: 26px; padding: 18px 20px; border: 1px solid rgba(255,255,255,.16); border-radius: var(--r-sm); background: rgba(255,255,255,.05); max-width: 30em; }
+.responsible .resp-k { font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--teal-soft); }
+.responsible .resp-name { margin-top: 6px; font-family: var(--display); font-weight: 600; font-size: 20px; color: #fff; }
+.responsible .resp-role { margin-top: 2px; color: #E4DEF2; font-size: 15px; }
+.responsible address { margin-top: 10px; font-style: normal; color: var(--lilac); font-size: 14px; line-height: 1.6; }
+.responsible a { color: #fff; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.footer-disclaimer p + h2 { margin-top: 14px; }
+.footer-disclaimer a { color: inherit; text-decoration: underline; }

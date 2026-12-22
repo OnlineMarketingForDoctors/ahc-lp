@@ -9,6 +9,8 @@
   const DE = document.documentElement.lang === 'de';
   const T = (en, de) => (DE ? de : en);
   const num = (v) => (DE ? String(v).replace(/,/g, '.') : v);
+  // Scandinavia page (body.nordic): no before and after photos, as Norway does not allow them.
+  const NORDIC = document.body.classList.contains('nordic');
 
   /* ---------- Load sequence ---------- */
   requestAnimationFrame(() => document.body.classList.add('is-loaded'));
@@ -44,6 +46,8 @@
     paris: ['CDG', '3 h 15 min'], amsterdam: ['AMS', '3 h 20 min'], frankfurt: ['FRA', '2 h 50 min'],
     zurich: ['ZRH', '2 h 30 min'], stockholm: ['ARN', '3 h 35 min'], dubai: ['DXB', '4 h 40 min'],
     newyork: ['JFK', '9 h 50 min'], toronto: ['YYZ', '10 h'],
+    // Scandinavia page
+    copenhagen: ['CPH', '3 h 20 min'], oslo: ['OSL', '3 h 50 min'],
     // German page
     munich: ['MUC', '2 h 25 min'], berlin: ['BER', '2 h 50 min'], hamburg: ['HAM', '3 h 10 min'],
     duesseldorf: ['DUS', '3 h 10 min'], cologne: ['CGN', '3 h'], stuttgart: ['STR', '2 h 40 min'], vienna: ['VIE', '2 h 5 min'],
@@ -76,7 +80,7 @@
   // Start from the visitor's own time zone where it matches a listed city.
   const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || '');
   const byZone = { 'Europe/London': 'london', 'Europe/Dublin': 'dublin', 'Europe/Paris': 'paris', 'Europe/Amsterdam': 'amsterdam',
-    'Europe/Berlin': 'frankfurt', 'Europe/Zurich': 'zurich', 'Europe/Stockholm': 'stockholm', 'Asia/Dubai': 'dubai',
+    'Europe/Berlin': 'frankfurt', 'Europe/Zurich': 'zurich', 'Europe/Stockholm': 'stockholm', 'Europe/Copenhagen': 'copenhagen', 'Europe/Oslo': 'oslo', 'Asia/Dubai': 'dubai',
     'America/New_York': 'newyork', 'America/Toronto': 'toronto' };
   if (DE) Object.assign(byZone, { 'Europe/Berlin': 'berlin', 'Europe/Vienna': 'vienna' });
   if (byZone[tz] && fCity.querySelector(`option[value="${byZone[tz]}"]`)) fCity.value = byZone[tz];
@@ -397,6 +401,7 @@
     if (r) r.checked = true;
   }));
 
+  if ($('#ba-thumbs')) {
   /* ---------- Before & after gallery (hair transplant only) ---------- */
   // Cases, grafts, hairs and months are from the clinic's results page:
   // advancedhairclinics.gr/en/hair-transplant-results-before-after
@@ -538,6 +543,7 @@
     if (Math.abs(dx) > 40) lbStep(dx < 0 ? 1 : -1);
     lbX = null;
   });
+  }
 
   /* ---------- Meet Dr Vekris: Read more ---------- */
   const meetBtn = $('.meet-toggle');
@@ -557,6 +563,8 @@
     { id: '_lF3QzLdcqQ', img: 'dimos-beke', name: 'Dimos Beke: my experience at Advanced Hair Clinics', t: 'Unshaven FUE Hair Transplant', g: '1,820', h: '4,145', d: '1' },
     { id: 'g4F6fGoYw1A', img: 'result-after', name: 'Result after hair transplant', t: 'FUE Hair Transplant', g: '2,318', h: '4,103', d: '1' },
   ];
+  // The 'Result after' film opens on a before and after photo
+  if (NORDIC) vids.splice(vids.findIndex((v) => v.img === 'result-after'), 1);
   if (DE) {
     const deNames = ['Echte Ergebnisse: Haartransplantation bei Advanced Hair Clinics', 'Haartransplantation: Steve Tesser',
       'Haartransplantation: meine Erfahrung bei Advanced Hair Clinics', 'Dimos Beke: meine Erfahrung bei Advanced Hair Clinics', 'Ergebnis nach der Haartransplantation'];

@@ -27,6 +27,10 @@ and share `/assets` by absolute path.
   and `body.vip`, which the script checks for what differs (for example the Why tabs).
 - `/de/haartransplantation-griechenland/` is the German copy of the travel page (`<html lang="de">`). The shared
   script switches its own copy to German when `lang="de"`, so keep both versions of any new script text in step.
+- `/scandinavia/hair-transplant-greece/` is the English travel page for Scandinavia (`body.nordic`). Norway does not allow
+  before and after photos in marketing, so it has no results gallery, no before and after images anywhere (the script
+  also drops the 'Result after' video), and it names the responsible doctor with the clinic's contact details.
+  Keep it in step with the English travel page.
 - `/` is a plain list of the landing pages (no redirect); add new landing pages to it.
 - `#cost` on the travel page is used as a Google Ads sitelink: keep that id.
 - Pricing (Advanced Team): one surgical day from €3,000, two surgical days €6,000. Never state a graft count:
